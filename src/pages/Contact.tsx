@@ -1,0 +1,211 @@
+import { motion } from "framer-motion";
+import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import commercialProperty from "@/assets/commercial-property.jpg";
+import { PageHeader } from "@/components/PageHeader";
+import { properties } from "@/data/properties";
+import { COMPANY, whatsappLink } from "@/lib/company";
+
+const field =
+  "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-gold";
+
+const emptyForm = { name: "", phone: "", email: "", property: "", message: "" };
+
+export function ContactPage() {
+  const [form, setForm] = useState(emptyForm);
+  const [loading, setLoading] = useState(false);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    window.setTimeout(() => {
+      setLoading(false);
+      setForm(emptyForm);
+      toast.success("Enquiry received", {
+        description:
+          "Thank you for contacting Vayoda Real Estate. Our team will get back to you shortly.",
+      });
+    }, 900);
+  };
+
+  const info = [
+    { Icon: Phone, label: "Phone", value: COMPANY.phoneDisplay, href: COMPANY.phoneHref },
+    { Icon: Mail, label: "Email", value: COMPANY.email, href: `mailto:${COMPANY.email}` },
+    { Icon: MapPin, label: "Office Address", value: COMPANY.address },
+    { Icon: Clock, label: "Business Hours", value: COMPANY.hours },
+  ];
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Contact Us"
+        title="Talk to a Vayoda property advisor"
+        subtitle="Share your requirement and we'll shortlist verified properties that fit your budget and timeline."
+        image={commercialProperty}
+      />
+
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:px-8">
+          <div className="space-y-5">
+            {info.map((c, i) => (
+              <motion.div
+                key={c.label}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                className="surface-card flex gap-4 p-5"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-ink">
+                  <c.Icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                    {c.label}
+                  </p>
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      className="mt-1 block text-sm font-semibold text-foreground hover:text-gold"
+                    >
+                      {c.value}
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-sm font-semibold text-foreground">{c.value}</p>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href={COMPANY.phoneHref}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3.5 text-sm font-bold text-ink transition-transform hover:scale-[1.02]"
+              >
+                <Phone className="h-4 w-4" /> Call Now
+              </a>
+              <a
+                href={whatsappLink("Hello Vayoda Real Estate, I would like to know more about your properties.")}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3.5 text-sm font-bold text-forest-foreground transition-transform hover:scale-[1.02]"
+              >
+                <MessageCircle className="h-4 w-4" /> WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <motion.form
+            onSubmit={submit}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="surface-card p-6 sm:p-8"
+          >
+            <h2 className="text-2xl text-foreground">Send an Enquiry</h2>
+            <span className="gold-rule mt-3" />
+
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                  Full Name
+                </span>
+                <input
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className={field}
+                  placeholder="Your name"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                  Phone Number
+                </span>
+                <input
+                  required
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  className={field}
+                  placeholder="+91 98765 43210"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                  Email Address
+                </span>
+                <input
+                  required
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className={field}
+                  placeholder="you@email.com"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                  Interested Property
+                </span>
+                <select
+                  value={form.property}
+                  onChange={(e) => setForm({ ...form, property: e.target.value })}
+                  className={field}
+                >
+                  <option value="">Select a property</option>
+                  {properties.map((p) => (
+                    <option key={p.id} value={p.title}>
+                      {p.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label className="mt-4 block">
+              <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                Message
+              </span>
+              <textarea
+                required
+                rows={5}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className={field}
+                placeholder="Tell us your budget, preferred location and timeline."
+              />
+            </label>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-ink transition-transform hover:scale-[1.01] disabled:opacity-70"
+            >
+              {loading ? (
+                "Sending…"
+              ) : (
+                <>
+                  <Send className="h-4 w-4" /> Send Enquiry
+                </>
+              )}
+            </button>
+          </motion.form>
+        </div>
+
+        <div className="mx-auto mt-14 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex aspect-[16/7] w-full flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-muted text-center">
+            <MapPin className="h-8 w-8 text-gold" />
+            <p className="mt-3 font-semibold text-foreground">Vayoda House, Boring Road, Patna</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Google Maps embed placeholder — visit us any working day.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
