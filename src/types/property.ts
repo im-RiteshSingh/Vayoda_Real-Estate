@@ -1,10 +1,4 @@
-export type PropertyType =
-  | "Land"
-  | "Plot"
-  | "Apartment"
-  | "House"
-  | "Villa"
-  | "Commercial Property";
+export type PropertyType = "Land" | "Plot";
 
 export type LandUse = "Residential" | "Commercial";
 

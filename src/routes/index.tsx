@@ -4,7 +4,7 @@ import { HomePage } from "@/pages/Home";
 
 const title = "Vayoda Real Estate — Premium Land, Plots & Homes in Patna";
 const description =
-  "Buy verified residential land, commercial plots, apartments, houses and villas in Patna and across Bihar with Vayoda Real Estate.";
+  "Buy verified residential plots, residential land and commercial land in Patna and across Bihar with Vayoda Real Estate.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

@@ -14,7 +14,7 @@ const str = (value: unknown) => (typeof value === "string" && value ? value : un
 
 const title = "Explore Properties — Vayoda Real Estate";
 const description =
-  "Browse verified land, plots, apartments, houses, villas and commercial properties with advanced filters for location, budget and area.";
+  "Browse verified residential plots, residential land and commercial land with advanced filters for location, budget and area.";
 
 export const Route = createFileRoute("/properties/")({
   validateSearch: (search: Record<string, unknown>): PropertySearch => ({
