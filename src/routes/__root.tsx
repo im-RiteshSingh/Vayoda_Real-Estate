@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Verified residential and commercial land, plots, apartments, houses and villas in Patna and across Bihar.",
+          "Verified residential plots, residential land and commercial land in Patna and across Bihar.",
       },
       { name: "author", content: "Vayoda Real Estate" },
       { property: "og:type", content: "website" },
