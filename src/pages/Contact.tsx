@@ -32,6 +32,7 @@ export function ContactPage() {
 
   const info = [
     { Icon: Phone, label: "Phone", value: COMPANY.phoneDisplay, href: COMPANY.phoneHref },
+    { Icon: Phone, label: "Alternate Phone", value: COMPANY.phoneDisplay2, href: COMPANY.phoneHref2 },
     { Icon: Mail, label: "Email", value: COMPANY.email, href: `mailto:${COMPANY.email}` },
     { Icon: MapPin, label: "Office Address", value: COMPANY.address },
     { Icon: Clock, label: "Business Hours", value: COMPANY.hours },

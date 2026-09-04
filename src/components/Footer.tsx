@@ -11,14 +11,7 @@ const quickLinks = [
   { label: "Contact Us", to: "/contact" },
 ] as const;
 
-const categories = [
-  "Residential Land",
-  "Commercial Land",
-  "Apartments",
-  "Houses",
-  "Villas",
-  "Plots",
-];
+const categories = ["Residential Land", "Commercial Land", "Residential Plots"];
 
 const socials = [
   { Icon: Facebook, label: "Facebook" },
@@ -96,9 +89,14 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-sm text-ink-foreground/70">
               <li className="flex gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <a href={COMPANY.phoneHref} className="hover:text-gold">
-                  {COMPANY.phoneDisplay}
-                </a>
+                <span className="flex flex-col gap-1">
+                  <a href={COMPANY.phoneHref} className="hover:text-gold">
+                    {COMPANY.phoneDisplay}
+                  </a>
+                  <a href={COMPANY.phoneHref2} className="hover:text-gold">
+                    {COMPANY.phoneDisplay2}
+                  </a>
+                </span>
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />

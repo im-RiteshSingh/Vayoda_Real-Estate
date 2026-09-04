@@ -1,9 +1,11 @@
 export const COMPANY = {
   name: "Vayoda Real Estate",
-  phoneDisplay: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
-  whatsappNumber: "919876543210",
-  email: "info@vayodarealestate.com",
+  phoneDisplay: "+91 92630 41497",
+  phoneHref: "tel:+919263041497",
+  phoneDisplay2: "+91 96619 94098",
+  phoneHref2: "tel:+919661994098",
+  whatsappNumber: "919263041497",
+  email: "Adarsh.vayoda@gmail.com",
   address: "3rd Floor, Vayoda House, Boring Road, Patna, Bihar 800001",
   hours: "Mon – Sat: 9:30 AM – 7:30 PM",
 };

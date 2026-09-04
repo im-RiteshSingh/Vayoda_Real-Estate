@@ -3,9 +3,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
-  Building,
   Building2,
-  Castle,
   ClipboardCheck,
   Handshake,
   Home as HomeIcon,
@@ -34,9 +32,7 @@ const categoryIcons: Record<string, typeof Trees> = {
   trees: Trees,
   building2: Building2,
   landplot: LandPlot,
-  building: Building,
   home: HomeIcon,
-  castle: Castle,
 };
 
 const features = [
@@ -53,7 +49,7 @@ const features = [
   {
     Icon: MapPin,
     title: "Prime Locations",
-    text: "Hand-picked land and homes in high-growth, well-connected corridors.",
+    text: "Hand-picked plots and land parcels in high-growth, well-connected corridors.",
   },
   {
     Icon: IndianRupee,
@@ -73,7 +69,7 @@ const features = [
 ];
 
 const steps = [
-  { Icon: Search, title: "Search Property", text: "Browse verified land, plots and homes." },
+  { Icon: Search, title: "Search Property", text: "Browse verified residential and commercial land." },
   { Icon: ClipboardCheck, title: "Explore Details", text: "Check price, area, papers and photos." },
   { Icon: Phone, title: "Contact Our Expert", text: "Talk to a dedicated Vayoda advisor." },
   { Icon: Handshake, title: "Visit & Finalize", text: "Site visit, negotiation and registry." },
@@ -99,7 +95,6 @@ function HeroSearch() {
   const navigate = useNavigate();
   const [location, setLocation] = useState("All");
   const [type, setType] = useState("All");
-  const [purpose, setPurpose] = useState("All");
   const [budget, setBudget] = useState("All");
 
   const field =
@@ -109,7 +104,7 @@ function HeroSearch() {
     e.preventDefault();
     void navigate({
       to: "/properties",
-      search: { location, type, purpose, budget },
+      search: { location, type, budget },
     });
   };
 
@@ -121,7 +116,7 @@ function HeroSearch() {
       transition={{ duration: 0.7, delay: 0.35 }}
       className="mt-10 w-full rounded-3xl border border-ink-foreground/15 bg-ink/55 p-4 backdrop-blur-xl sm:p-5"
     >
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         <select
           aria-label="Location"
           value={location}
@@ -147,16 +142,6 @@ function HeroSearch() {
               {t}
             </option>
           ))}
-        </select>
-        <select
-          aria-label="Buy or rent"
-          value={purpose}
-          onChange={(e) => setPurpose(e.target.value)}
-          className={field}
-        >
-          <option value="All">Buy / Rent</option>
-          <option value="Sale">Buy</option>
-          <option value="Rent">Rent</option>
         </select>
         <select
           aria-label="Budget range"
@@ -191,7 +176,7 @@ export function HomePage() {
       <section className="relative flex min-h-[92vh] items-center overflow-hidden">
         <img
           src={heroImage}
-          alt="Premium modern villa at dusk"
+          alt="Premium residential land at dusk"
           width={1920}
           height={1088}
           className="absolute inset-0 h-full w-full object-cover"
@@ -222,8 +207,8 @@ export function HomePage() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-6 max-w-2xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg"
           >
-            Discover premium residential and commercial properties, land, and investment
-            opportunities in prime locations.
+            Discover verified residential plots, residential land and commercial land in
+            Bihar's fastest-growing locations.
           </motion.p>
 
           <motion.div
@@ -256,7 +241,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Browse by Category"
             title="Property categories we specialise in"
-            subtitle="From farm-edge land parcels to city apartments — everything verified before listing."
+            subtitle="From residential plots to highway-facing commercial land — everything verified before listing."
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((c, i) => {
