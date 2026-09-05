@@ -21,7 +21,7 @@ const highlights = [
   {
     Icon: TrendingUp,
     title: "Growth Corridors",
-    text: "Parcels along Bihta, Danapur, Ring Road and NH-19 with strong appreciation.",
+    text: "Parcels across Patna, Bakhtiyarpur, Fatuha, Khushrupur and Barh with strong appreciation.",
   },
   {
     Icon: Compass,
@@ -89,7 +89,7 @@ export function LandPlotsPage() {
             <div className="mt-8 rounded-3xl border border-dashed border-border p-14 text-center">
               <h3 className="text-xl text-foreground">No land matches your filters</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Adjust the budget or area range to see more parcels.
+                Adjust the location or area range to see more parcels.
               </p>
             </div>
           ) : (

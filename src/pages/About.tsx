@@ -10,7 +10,7 @@ import { useCountUp } from "@/hooks/useCountUp";
 
 const reasons = [
   { Icon: ShieldCheck, title: "Verified Listings", text: "Legal and physical checks on every property before it goes live." },
-  { Icon: Compass, title: "Local Expertise", text: "Deep knowledge of Patna, Danapur, Bihta and Vaishali micro-markets." },
+  { Icon: Compass, title: "Local Expertise", text: "Deep knowledge of Patna, Bakhtiyarpur, Fatuha, Khushrupur and Barh micro-markets." },
   { Icon: Award, title: "Transparent Deals", text: "Honest pricing, documented agreements and no hidden brokerage." },
 ];
 

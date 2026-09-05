@@ -115,7 +115,7 @@ function HeroSearch() {
       transition={{ duration: 0.7, delay: 0.35 }}
       className="mt-10 w-full rounded-3xl border border-ink-foreground/15 bg-ink/55 p-4 backdrop-blur-xl sm:p-5"
     >
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         <select
           aria-label="Location"
           value={location}
