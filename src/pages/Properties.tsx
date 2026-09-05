@@ -39,7 +39,7 @@ export function PropertiesPage({ initial }: { initial?: Partial<Filters> }) {
             <div className="mt-8 rounded-3xl border border-dashed border-border p-14 text-center">
               <h3 className="text-xl text-foreground">No properties match your filters</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Try widening your budget or clearing the location filter.
+                Try clearing the location filter or reducing the minimum area.
               </p>
             </div>
           ) : (

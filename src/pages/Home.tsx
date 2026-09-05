@@ -70,7 +70,7 @@ const features = [
 
 const steps = [
   { Icon: Search, title: "Search Property", text: "Browse verified residential and commercial land." },
-  { Icon: ClipboardCheck, title: "Explore Details", text: "Check price, area, papers and photos." },
+  { Icon: ClipboardCheck, title: "Explore Details", text: "Check area, papers, location and photos." },
   { Icon: Phone, title: "Contact Our Expert", text: "Talk to a dedicated Vayoda advisor." },
   { Icon: Handshake, title: "Visit & Finalize", text: "Site visit, negotiation and registry." },
 ];
