@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -7,7 +7,6 @@ import commercialProperty from "@/assets/commercial-property.jpg";
 import { PageHeader } from "@/components/PageHeader";
 import { properties } from "@/data/properties";
 import { COMPANY, whatsappLink } from "@/lib/company";
-import { ExternalLink } from "lucide-react";
 
 const field =
   "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-gold";
