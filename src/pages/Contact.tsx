@@ -198,12 +198,43 @@ export function ContactPage() {
         </div>
 
         <div className="mx-auto mt-14 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex aspect-[16/7] w-full flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-muted text-center">
-            <MapPin className="h-8 w-8 text-gold" />
-            <p className="mt-3 font-semibold text-foreground">Vayoda House, Boring Road, Patna</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Google Maps embed placeholder — visit us any working day.
-            </p>
+          <div className="surface-card overflow-hidden rounded-3xl">
+            <div className="grid lg:grid-cols-[1fr_2fr]">
+              <div className="flex flex-col justify-center gap-4 p-8 sm:p-10">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-soft text-ink">
+                  <MapPin className="h-6 w-6" />
+                </span>
+                <h3 className="text-2xl text-foreground">Visit our office</h3>
+                <p className="leading-relaxed text-muted-foreground">{COMPANY.address}</p>
+                <a
+                  href={COMPANY.mapLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-fit items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-bold text-ink transition-transform hover:scale-[1.02]"
+                >
+                  <ExternalLink className="h-4 w-4" /> Open in Google Maps
+                </a>
+              </div>
+              <a
+                href={COMPANY.mapLink}
+                target="_blank"
+                rel="noreferrer"
+                className="relative block aspect-[16/9] w-full bg-muted lg:aspect-auto"
+                aria-label="Open office location in Google Maps"
+              >
+                <img
+                  src="https://maps.googleapis.com/maps/api/staticmap?center=Patliputra+Colony,+Patna,+Bihar+800013&zoom=15&size=1200x600&maptype=roadmap&markers=color:red%7CPatliputra+Colony,+Patna,+Bihar+800013"
+                  alt="Map showing Vayoda Real Estate office location"
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-ink shadow-lg">
+                    <MapPin className="h-6 w-6" />
+                  </span>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
       </section>
