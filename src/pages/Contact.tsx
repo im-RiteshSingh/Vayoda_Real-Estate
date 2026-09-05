@@ -215,25 +215,21 @@ export function ContactPage() {
                   <ExternalLink className="h-4 w-4" /> Open in Google Maps
                 </a>
               </div>
-              <a
-                href={COMPANY.mapLink}
-                target="_blank"
-                rel="noreferrer"
-                className="relative block aspect-[16/9] w-full bg-muted lg:aspect-auto"
-                aria-label="Open office location in Google Maps"
-              >
-                <img
-                  src="https://maps.googleapis.com/maps/api/staticmap?center=Patliputra+Colony,+Patna,+Bihar+800013&zoom=15&size=1200x600&maptype=roadmap&markers=color:red%7CPatliputra+Colony,+Patna,+Bihar+800013"
-                  alt="Map showing Vayoda Real Estate office location"
+              <div className="relative aspect-[16/9] w-full bg-muted lg:aspect-auto">
+                <iframe
+                  title="Vayoda Real Estate office location"
+                  src="https://maps.google.com/maps?q=Vayoda+Pvt.Ltd,+House+no.+43,+GD+Mishra+Path,+New+Patliputra+Colony,+Patliputra+Colony,+Patna,+Bihar+800013&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full border-0"
                 />
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-ink shadow-lg">
-                    <MapPin className="h-6 w-6" />
-                  </span>
-                </div>
-              </a>
+                <a
+                  href={COMPANY.mapLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="absolute inset-0 z-10"
+                  aria-label="Open office location in Google Maps"
+                />
+              </div>
             </div>
           </div>
         </div>
