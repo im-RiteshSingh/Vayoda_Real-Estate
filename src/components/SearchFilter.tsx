@@ -7,7 +7,6 @@ export interface Filters {
   location: string;
   type: string;
   purpose: string;
-  maxPrice: number;
   minArea: number;
 }
 
@@ -16,7 +15,6 @@ export const defaultFilters: Filters = {
   location: "All",
   type: "All",
   purpose: "All",
-  maxPrice: 40000000,
   minArea: 0,
 };
 
@@ -120,21 +118,6 @@ export function SearchFilter({
 
         <label className="block">
           <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
-            Max Budget · ₹{(filters.maxPrice / 100000).toFixed(0)} Lakh
-          </span>
-          <input
-            type="range"
-            min={500000}
-            max={40000000}
-            step={500000}
-            value={filters.maxPrice}
-            onChange={(e) => set("maxPrice", Number(e.target.value))}
-            className="mt-3 w-full accent-[var(--gold)]"
-          />
-        </label>
-
-        <label className="block">
-          <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
             Min Area · {filters.minArea.toLocaleString("en-IN")} Sq. Ft.
           </span>
           <input
@@ -169,7 +152,6 @@ export function applyFilters<
     city: string;
     type: string;
     purpose: string;
-    price: number;
     area: number;
     category: string;
   },
@@ -187,7 +169,6 @@ export function applyFilters<
       if (value !== filters.type) return false;
     }
     if (filters.purpose !== "All" && item.purpose !== filters.purpose) return false;
-    if (item.purpose === "Sale" && item.price > filters.maxPrice) return false;
     if (item.area < filters.minArea) return false;
     return true;
   });

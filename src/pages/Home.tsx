@@ -26,7 +26,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Testimonials } from "@/components/Testimonials";
 import { categories, locations, properties, propertyTypes } from "@/data/properties";
 import { useCountUp } from "@/hooks/useCountUp";
-import { formatArea, formatPrice } from "@/types/property";
+import { formatArea } from "@/types/property";
 
 const categoryIcons: Record<string, typeof Trees> = {
   trees: Trees,
@@ -387,9 +387,6 @@ export function HomePage() {
                   </p>
                   <div className="mt-3 flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">{formatArea(p.area)}</span>
-                    <span className="font-display text-lg font-bold text-foreground">
-                      {formatPrice(p.price)}
-                    </span>
                   </div>
                   <Link
                     to="/properties/$id"
