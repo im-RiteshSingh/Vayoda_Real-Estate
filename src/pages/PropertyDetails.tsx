@@ -24,7 +24,7 @@ import { PropertyGallery } from "@/components/PropertyGallery";
 import { getRelatedProperties } from "@/data/properties";
 import { COMPANY, whatsappLink } from "@/lib/company";
 import { cn } from "@/lib/utils";
-import { formatArea, formatPrice, type Property } from "@/types/property";
+import { formatArea, type Property } from "@/types/property";
 
 export function PropertyDetailsPage({ property }: { property: Property }) {
   const related = getRelatedProperties(property, 3);
@@ -75,12 +75,6 @@ export function PropertyDetailsPage({ property }: { property: Property }) {
               </p>
             </div>
             <div className="text-left sm:text-right">
-              <p className="font-display text-3xl font-bold text-gold sm:text-4xl">
-                {formatPrice(property.price)}
-                {property.purpose === "Rent" && (
-                  <span className="text-base font-medium text-ink-foreground/70"> /month</span>
-                )}
-              </p>
               <button
                 type="button"
                 onClick={() => setFav((v) => !v)}

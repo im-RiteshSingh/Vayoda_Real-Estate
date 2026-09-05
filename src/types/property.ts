@@ -11,7 +11,6 @@ export interface Property {
   purpose: "Sale" | "Rent";
   location: string;
   city: string;
-  price: number;
   area: number;
   bedrooms?: number;
   bathrooms?: number;
@@ -22,16 +21,6 @@ export interface Property {
   images: string[];
   description: string;
   amenities: string[];
-}
-
-export function formatPrice(price: number): string {
-  if (price >= 10000000) {
-    return `₹${(price / 10000000).toFixed(2).replace(/\.00$/, "")} Cr`;
-  }
-  if (price >= 100000) {
-    return `₹${(price / 100000).toFixed(2).replace(/\.00$/, "")} Lakh`;
-  }
-  return `₹${price.toLocaleString("en-IN")}`;
 }
 
 export function formatArea(area: number): string {
