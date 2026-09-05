@@ -95,7 +95,6 @@ function HeroSearch() {
   const navigate = useNavigate();
   const [location, setLocation] = useState("All");
   const [type, setType] = useState("All");
-  const [budget, setBudget] = useState("All");
 
   const field =
     "w-full rounded-xl border border-ink-foreground/15 bg-ink/40 px-4 py-3 text-sm text-ink-foreground outline-none transition-colors focus:border-gold";
@@ -104,7 +103,7 @@ function HeroSearch() {
     e.preventDefault();
     void navigate({
       to: "/properties",
-      search: { location, type, budget },
+      search: { location, type },
     });
   };
 
@@ -142,18 +141,6 @@ function HeroSearch() {
               {t}
             </option>
           ))}
-        </select>
-        <select
-          aria-label="Budget range"
-          value={budget}
-          onChange={(e) => setBudget(e.target.value)}
-          className={field}
-        >
-          <option value="All">Budget Range</option>
-          <option value="2500000">Up to ₹25 Lakh</option>
-          <option value="5000000">Up to ₹50 Lakh</option>
-          <option value="10000000">Up to ₹1 Cr</option>
-          <option value="40000000">Up to ₹4 Cr</option>
         </select>
         <button
           type="submit"
