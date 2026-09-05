@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -198,12 +198,39 @@ export function ContactPage() {
         </div>
 
         <div className="mx-auto mt-14 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex aspect-[16/7] w-full flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-muted text-center">
-            <MapPin className="h-8 w-8 text-gold" />
-            <p className="mt-3 font-semibold text-foreground">Vayoda House, Boring Road, Patna</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Google Maps embed placeholder — visit us any working day.
-            </p>
+          <div className="surface-card overflow-hidden rounded-3xl">
+            <div className="grid lg:grid-cols-[1fr_2fr]">
+              <div className="flex flex-col justify-center gap-4 p-8 sm:p-10">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-soft text-ink">
+                  <MapPin className="h-6 w-6" />
+                </span>
+                <h3 className="text-2xl text-foreground">Visit our office</h3>
+                <p className="leading-relaxed text-muted-foreground">{COMPANY.address}</p>
+                <a
+                  href={COMPANY.mapLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-fit items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-bold text-ink transition-transform hover:scale-[1.02]"
+                >
+                  <ExternalLink className="h-4 w-4" /> Open in Google Maps
+                </a>
+              </div>
+              <div className="relative aspect-[16/9] w-full bg-muted lg:aspect-auto">
+                <iframe
+                  title="Vayoda Real Estate office location"
+                  src="https://maps.google.com/maps?q=Vayoda+Pvt.Ltd,+House+no.+43,+GD+Mishra+Path,+New+Patliputra+Colony,+Patliputra+Colony,+Patna,+Bihar+800013&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full border-0"
+                />
+                <a
+                  href={COMPANY.mapLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="absolute inset-0 z-10"
+                  aria-label="Open office location in Google Maps"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
