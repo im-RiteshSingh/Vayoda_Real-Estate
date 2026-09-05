@@ -26,7 +26,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Testimonials } from "@/components/Testimonials";
 import { categories, locations, properties, propertyTypes } from "@/data/properties";
 import { useCountUp } from "@/hooks/useCountUp";
-import { formatArea, formatPrice } from "@/types/property";
+import { formatArea } from "@/types/property";
 
 const categoryIcons: Record<string, typeof Trees> = {
   trees: Trees,
@@ -70,7 +70,7 @@ const features = [
 
 const steps = [
   { Icon: Search, title: "Search Property", text: "Browse verified residential and commercial land." },
-  { Icon: ClipboardCheck, title: "Explore Details", text: "Check price, area, papers and photos." },
+  { Icon: ClipboardCheck, title: "Explore Details", text: "Check area, papers, location and photos." },
   { Icon: Phone, title: "Contact Our Expert", text: "Talk to a dedicated Vayoda advisor." },
   { Icon: Handshake, title: "Visit & Finalize", text: "Site visit, negotiation and registry." },
 ];
@@ -95,7 +95,6 @@ function HeroSearch() {
   const navigate = useNavigate();
   const [location, setLocation] = useState("All");
   const [type, setType] = useState("All");
-  const [budget, setBudget] = useState("All");
 
   const field =
     "w-full rounded-xl border border-ink-foreground/15 bg-ink/40 px-4 py-3 text-sm text-ink-foreground outline-none transition-colors focus:border-gold";
@@ -104,7 +103,7 @@ function HeroSearch() {
     e.preventDefault();
     void navigate({
       to: "/properties",
-      search: { location, type, budget },
+      search: { location, type },
     });
   };
 
@@ -116,7 +115,7 @@ function HeroSearch() {
       transition={{ duration: 0.7, delay: 0.35 }}
       className="mt-10 w-full rounded-3xl border border-ink-foreground/15 bg-ink/55 p-4 backdrop-blur-xl sm:p-5"
     >
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         <select
           aria-label="Location"
           value={location}
@@ -142,18 +141,6 @@ function HeroSearch() {
               {t}
             </option>
           ))}
-        </select>
-        <select
-          aria-label="Budget range"
-          value={budget}
-          onChange={(e) => setBudget(e.target.value)}
-          className={field}
-        >
-          <option value="All">Budget Range</option>
-          <option value="2500000">Up to ₹25 Lakh</option>
-          <option value="5000000">Up to ₹50 Lakh</option>
-          <option value="10000000">Up to ₹1 Cr</option>
-          <option value="40000000">Up to ₹4 Cr</option>
         </select>
         <button
           type="submit"
@@ -387,9 +374,6 @@ export function HomePage() {
                   </p>
                   <div className="mt-3 flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">{formatArea(p.area)}</span>
-                    <span className="font-display text-lg font-bold text-foreground">
-                      {formatPrice(p.price)}
-                    </span>
                   </div>
                   <Link
                     to="/properties/$id"

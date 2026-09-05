@@ -4,7 +4,7 @@ import { Bath, BedDouble, Heart, MapPin, Maximize } from "lucide-react";
 import { useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { formatArea, formatPrice, type Property } from "@/types/property";
+import { formatArea, type Property } from "@/types/property";
 
 export function PropertyCard({ property, index = 0 }: { property: Property; index?: number }) {
   const [fav, setFav] = useState(false);
@@ -49,12 +49,6 @@ export function PropertyCard({ property, index = 0 }: { property: Property; inde
           <Heart className={cn("h-4 w-4", fav && "fill-destructive text-destructive")} />
         </button>
 
-        <p className="absolute bottom-3 left-3 font-display text-xl font-bold text-ink-foreground">
-          {formatPrice(property.price)}
-          {property.purpose === "Rent" && (
-            <span className="text-sm font-medium text-ink-foreground/80"> /month</span>
-          )}
-        </p>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
