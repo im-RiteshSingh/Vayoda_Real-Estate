@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import logoAsset from "@/assets/vayoda-logo.png.asset.json";
 import { COMPANY } from "@/lib/company";
 import { cn } from "@/lib/utils";
 
@@ -42,28 +43,15 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold font-display text-xl font-bold text-ink">
-            V
-          </span>
-          <span className="leading-none">
-            <span
-              className={cn(
-                "block font-display text-xl font-bold tracking-tight transition-colors",
-                overHero ? "text-ink-foreground" : "text-foreground",
-              )}
-            >
-              VAYODA
-            </span>
-            <span
-              className={cn(
-                "block text-[0.62rem] font-semibold tracking-[0.34em] transition-colors",
-                overHero ? "text-gold" : "text-muted-foreground",
-              )}
-            >
-              REAL ESTATE
-            </span>
-          </span>
+        <Link to="/" className="flex items-center gap-3" aria-label="Vayoda Real Estate — Home">
+          <img
+            src={logoAsset.url}
+            alt="Vayoda Real Estate logo"
+            className={cn(
+              "h-11 w-auto object-contain transition-all",
+              overHero ? "drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]" : "",
+            )}
+          />
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
