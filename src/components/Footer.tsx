@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Youtube, MapPin, Phone, Mail } from "lucide-react";
 
+import logoAsset from "@/assets/vayoda-logo.png.asset.json";
 import { COMPANY } from "@/lib/company";
 
 const quickLinks = [
@@ -27,15 +28,11 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold font-display text-xl font-bold text-ink">
-                V
-              </span>
-              <span className="leading-none">
-                <span className="block font-display text-xl font-bold">VAYODA</span>
-                <span className="block text-[0.62rem] font-semibold tracking-[0.34em] text-gold">
-                  REAL ESTATE
-                </span>
-              </span>
+              <img
+                src={logoAsset.url}
+                alt="Vayoda Real Estate logo"
+                className="h-14 w-auto object-contain"
+              />
             </div>
             <p className="mt-5 text-sm leading-relaxed text-ink-foreground/70">
               Vayoda Real Estate helps families and investors across Bihar discover verified land,
