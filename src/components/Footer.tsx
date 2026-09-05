@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Youtube, MapPin, Phone, Mail } from "lucide-react";
 
+import logoAsset from "@/assets/vayoda-logo.png.asset.json";
 import { COMPANY } from "@/lib/company";
 
 const quickLinks = [
