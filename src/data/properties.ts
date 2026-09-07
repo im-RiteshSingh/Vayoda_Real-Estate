@@ -181,9 +181,27 @@ export const locations = Array.from(new Set(properties.map((p) => p.location))).
 export const propertyTypes = ["Land", "Plot"] as const;
 
 export const categories = [
-  { name: "Residential Land", image: residentialLand, icon: "trees", count: 42 },
-  { name: "Commercial Land", image: commercialLand, icon: "building2", count: 28 },
-  { name: "Residential Plots", image: plot, icon: "landplot", count: 65 },
+  {
+    name: "Residential Land",
+    image: residentialLand,
+    icon: "trees",
+    count: 42,
+    desc: "42 verified parcels available",
+  },
+  {
+    name: "Commercial Land",
+    image: commercialLand,
+    icon: "building2",
+    count: 28,
+    desc: "28 highway and prime-location plots",
+  },
+  {
+    name: "Residential Plots",
+    image: plot,
+    icon: "landplot",
+    count: 65,
+    desc: "65 ready-to-register plots",
+  },
 ];
 
 export const testimonials = [
@@ -193,7 +211,7 @@ export const testimonials = [
     rating: 5,
     initials: "RS",
     review:
-      "Vayoda Real Estate made my first land purchase completely stress-free. Every document was verified before I paid a rupee, and the registry was completed in ten days.",
+      "Adarsh made my first land purchase completely stress-free. Every document was verified before I paid a rupee, and the registry was completed in ten days.",
   },
   {
     name: "Priya Raj",
@@ -201,7 +219,7 @@ export const testimonials = [
     rating: 5,
     initials: "PR",
     review:
-      "The team showed me six land parcels in two days and never pushed a single one. Honest pricing and genuinely helpful advice on title verification.",
+      "Adarsh personally showed me six land parcels in two days and never pushed a single one. Honest pricing and genuinely helpful advice on title verification.",
   },
   {
     name: "Amit Verma",
@@ -209,14 +227,14 @@ export const testimonials = [
     rating: 5,
     initials: "AV",
     review:
-      "I invested in two plots near Bakhtiyarpur on their recommendation. The value has appreciated well and their after-sale support has been excellent.",
+      "I invested in two plots near Bakhtiyarpur on Adarsh's recommendation. The value has appreciated well and his after-sale support has been excellent.",
   },
   {
     name: "Sunita Devi",
     role: "Commercial Land Buyer, Barh",
-    rating: 4,
+    rating: 5,
     initials: "SD",
     review:
-      "Very professional and patient team. They explained every legal detail in simple language which gave our family a lot of confidence.",
+      "Very professional and patient. Adarsh explained every legal detail in simple language, which gave our family a lot of confidence.",
   },
 ];

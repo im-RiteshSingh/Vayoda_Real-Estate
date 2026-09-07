@@ -5,13 +5,15 @@ import { toast } from "sonner";
 
 import commercialProperty from "@/assets/commercial-property.jpg";
 import { PageHeader } from "@/components/PageHeader";
-import { properties } from "@/data/properties";
 import { COMPANY, whatsappLink } from "@/lib/company";
 
 const field =
   "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-gold";
 
-const emptyForm = { name: "", phone: "", email: "", property: "", message: "" };
+const propertyOptions = ["Residential Land", "Commercial Land", "Residential Plot"];
+const locationOptions = ["Patna", "Bakhtiyarpur", "Barh", "Fatuha", "Khushrupur"];
+
+const emptyForm = { name: "", phone: "", property: "", location: "", message: "" };
 
 function SocialButton({ Icon, label, href }: { Icon: typeof Facebook; label: string; href: string }) {
   return (
@@ -56,8 +58,8 @@ export function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact Us"
-        title="Talk to a Vayoda property advisor"
-        subtitle="Share your requirement and we'll shortlist verified properties that fit your budget and timeline."
+        title="Talk to Adarsh's Team Directly"
+        subtitle="No call centers, no runaround — every inquiry goes straight to an advisor who knows the property you're asking about."
         image={commercialProperty}
       />
 
@@ -164,30 +166,36 @@ export function ContactPage() {
               </label>
               <label className="block">
                 <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
-                  Email Address
-                </span>
-                <input
-                  required
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className={field}
-                  placeholder="you@email.com"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
-                  Interested Property
+                  Property Interested In
                 </span>
                 <select
+                  required
                   value={form.property}
                   onChange={(e) => setForm({ ...form, property: e.target.value })}
                   className={field}
                 >
-                  <option value="">Select a property</option>
-                  {properties.map((p) => (
-                    <option key={p.id} value={p.title}>
-                      {p.title}
+                  <option value="">Select a category</option>
+                  {propertyOptions.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                  Preferred Location
+                </span>
+                <select
+                  required
+                  value={form.location}
+                  onChange={(e) => setForm({ ...form, location: e.target.value })}
+                  className={field}
+                >
+                  <option value="">Select a location</option>
+                  {locationOptions.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
                     </option>
                   ))}
                 </select>
@@ -258,6 +266,16 @@ export function ContactPage() {
                 />
               </div>
             </div>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-border bg-muted/50 p-8 text-center">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Prefer to visit in person? Drop by the office during business hours ({COMPANY.hours})
+              — Adarsh's team is happy to walk you through available listings and paperwork on the
+              spot.
+            </p>
           </div>
         </div>
       </section>

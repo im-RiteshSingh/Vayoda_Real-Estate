@@ -13,7 +13,7 @@ import {
   Phone,
   Search,
   ShieldCheck,
-  Sparkles,
+  
   Trees,
   Users,
 } from "lucide-react";
@@ -38,41 +38,26 @@ const categoryIcons: Record<string, typeof Trees> = {
 const features = [
   {
     Icon: ShieldCheck,
-    title: "Verified Properties",
-    text: "Every listing passes a legal and physical verification before it reaches you.",
-  },
-  {
-    Icon: Handshake,
-    title: "Trusted Real Estate Experts",
-    text: "A local team with a decade of on-ground experience across Bihar.",
-  },
-  {
-    Icon: MapPin,
-    title: "Prime Locations",
-    text: "Hand-picked plots and land parcels in high-growth, well-connected corridors.",
+    title: "Verified Before Listing",
+    text: "Legal and physical checks, every single time.",
   },
   {
     Icon: IndianRupee,
-    title: "Transparent Pricing",
-    text: "Clear rates, no hidden charges and honest guidance on market value.",
+    title: "No Hidden Charges",
+    text: "The rate you're quoted is the final rate.",
   },
   {
-    Icon: Sparkles,
-    title: "Personalised Consultation",
-    text: "Property shortlists built around your budget, timeline and goals.",
-  },
-  {
-    Icon: Award,
-    title: "Complete Customer Support",
-    text: "Registry, mutation, loan and possession support after your purchase.",
+    Icon: Handshake,
+    title: "End-to-End Support",
+    text: "From registry to mutation, we stay with you.",
   },
 ];
 
 const steps = [
-  { Icon: Search, title: "Search Property", text: "Browse verified residential and commercial land." },
-  { Icon: ClipboardCheck, title: "Explore Details", text: "Check area, papers, location and photos." },
-  { Icon: Phone, title: "Contact Our Expert", text: "Talk to a dedicated Vayoda advisor." },
-  { Icon: Handshake, title: "Visit & Finalize", text: "Site visit, negotiation and registry." },
+  { Icon: Search, title: "Search", text: "Browse by location and budget." },
+  { Icon: ClipboardCheck, title: "Check the Details", text: "Area, paperwork, photos, location." },
+  { Icon: Phone, title: "Talk to Adarsh's Team", text: "Speak with a dedicated advisor." },
+  { Icon: Handshake, title: "Visit and Register", text: "Site visit, negotiation, final registry." },
 ];
 
 const stats = [
@@ -177,7 +162,7 @@ export function HomePage() {
             transition={{ duration: 0.6 }}
             className="eyebrow"
           >
-            Patna · Bihar · Since 2016
+            Patna · Bihar · Since 2024
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
@@ -194,8 +179,8 @@ export function HomePage() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-6 max-w-2xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg"
           >
-            Discover verified residential plots, residential land and commercial land in
-            Bihar's fastest-growing locations.
+            Every property is legally and physically verified before it's listed — across
+            Patna, Bakhtiyarpur, Barh, Fatuha and Khushrupur.
           </motion.p>
 
           <motion.div
@@ -226,9 +211,8 @@ export function HomePage() {
       <section className="py-20 sm:py-24">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Browse by Category"
-            title="Property categories we specialise in"
-            subtitle="From residential plots to highway-facing commercial land — everything verified before listing."
+            eyebrow="Property Categories"
+            title="Find the right property in three simple categories"
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((c, i) => {
@@ -259,9 +243,7 @@ export function HomePage() {
                         <Icon className="h-5 w-5" />
                       </span>
                       <h3 className="mt-4 text-xl text-ink-foreground">{c.name}</h3>
-                      <p className="mt-1 text-sm text-ink-foreground/70">
-                        {c.count} properties available
-                      </p>
+                      <p className="mt-1 text-sm text-ink-foreground/70">{c.desc}</p>
                     </div>
                   </Link>
                 </motion.div>
@@ -276,8 +258,8 @@ export function HomePage() {
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Featured Properties"
-            title="Featured Properties"
-            subtitle="Explore our handpicked premium properties and investment opportunities."
+            title="Handpicked Properties This Month"
+            subtitle="Each listing here has been personally inspected for location, paperwork and photos before it's featured."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((p, i) => (
@@ -300,7 +282,7 @@ export function HomePage() {
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Why Vayoda"
-            title="Why Choose Vayoda Real Estate"
+            title="Why Buyers Choose Vayoda"
             subtitle="A property partner that puts verification, clarity and long-term value first."
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -430,7 +412,10 @@ export function HomePage() {
       </section>
 
       <Testimonials />
-      <CTASection />
+      <CTASection
+        title="Your Search for the Right Property Ends Here"
+        subtitle="Adarsh and his team will help you find the right property — with no pressure to buy."
+      />
     </>
   );
 }
