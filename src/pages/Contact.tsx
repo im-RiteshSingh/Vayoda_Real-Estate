@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Clock, ExternalLink, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send, Youtube, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -12,6 +12,20 @@ const field =
   "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-gold";
 
 const emptyForm = { name: "", phone: "", email: "", property: "", message: "" };
+
+function SocialButton({ Icon, label, href }: { Icon: typeof Facebook; label: string; href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      className="flex h-11 w-11 items-center justify-center rounded-xl border border-border text-foreground transition-colors hover:border-gold hover:text-gold"
+    >
+      <Icon className="h-5 w-5" />
+    </a>
+  );
+}
 
 export function ContactPage() {
   const [form, setForm] = useState(emptyForm);
@@ -95,6 +109,19 @@ export function ContactPage() {
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
+            </div>
+
+            <div className="surface-card p-5">
+              <p className="text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                Follow us
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <SocialButton Icon={Facebook} label="Facebook" href={COMPANY.socials.facebook} />
+                <SocialButton Icon={Instagram} label="Instagram" href={COMPANY.socials.instagram} />
+                <SocialButton Icon={X} label="X" href={COMPANY.socials.x} />
+                <SocialButton Icon={Youtube} label="YouTube" href={COMPANY.socials.youtube} />
+                <SocialButton Icon={Linkedin} label="LinkedIn" href={COMPANY.socials.linkedin} />
+              </div>
             </div>
           </div>
 
