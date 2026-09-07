@@ -4,7 +4,15 @@ import { ArrowRight, Phone } from "lucide-react";
 
 import villa from "@/assets/villa.jpg";
 
-export function CTASection() {
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+export function CTASection({
+  title = "Looking for Your Dream Property?",
+  subtitle = "Talk to Adarsh and his team — no obligation, just honest advice.",
+}: Props) {
   return (
     <section className="relative overflow-hidden py-24">
       <img
@@ -24,12 +32,9 @@ export function CTASection() {
         className="relative mx-auto w-full max-w-3xl px-4 text-center sm:px-6"
       >
         <span className="eyebrow">Let's Get Started</span>
-        <h2 className="mt-4 text-3xl text-ink-foreground sm:text-4xl lg:text-5xl">
-          Looking for Your Dream Property?
-        </h2>
+        <h2 className="mt-4 text-3xl text-ink-foreground sm:text-4xl lg:text-5xl">{title}</h2>
         <p className="mt-5 text-base leading-relaxed text-ink-foreground/75 sm:text-lg">
-          Let Vayoda Real Estate help you find the perfect property, land, or investment
-          opportunity.
+          {subtitle}
         </p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <Link

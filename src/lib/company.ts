@@ -10,7 +10,7 @@ export const COMPANY = {
     "Vayoda Pvt. Ltd., House no. 43, GD Mishra Path, New Patliputra Colony, Patliputra Colony, Patna, Bihar 800013",
   mapLink:
     "https://www.google.com/maps/search/?api=1&query=Vayoda+Pvt.Ltd,+House+no.+43,+GD+Mishra+Path,+New+Patliputra+Colony,+Patliputra+Colony,+Patna,+Bihar+800013",
-  hours: "Mon – Sat: 9:30 AM – 7:30 PM",
+  hours: "Mon – Sun: 10:30 AM – 7:30 PM",
   socials: {
     facebook: "https://www.facebook.com/vayodaofficial",
     instagram: "https://www.instagram.com/vayoda_official/",
