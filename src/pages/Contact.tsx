@@ -5,13 +5,15 @@ import { toast } from "sonner";
 
 import commercialProperty from "@/assets/commercial-property.jpg";
 import { PageHeader } from "@/components/PageHeader";
-import { properties } from "@/data/properties";
 import { COMPANY, whatsappLink } from "@/lib/company";
 
 const field =
   "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-gold";
 
-const emptyForm = { name: "", phone: "", email: "", property: "", message: "" };
+const propertyOptions = ["Residential Land", "Commercial Land", "Residential Plot"];
+const locationOptions = ["Patna", "Bakhtiyarpur", "Barh", "Fatuha", "Khushrupur"];
+
+const emptyForm = { name: "", phone: "", property: "", location: "", message: "" };
 
 function SocialButton({ Icon, label, href }: { Icon: typeof Facebook; label: string; href: string }) {
   return (
@@ -56,8 +58,8 @@ export function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact Us"
-        title="Talk to a Vayoda property advisor"
-        subtitle="Share your requirement and we'll shortlist verified properties that fit your budget and timeline."
+        title="Talk to Adarsh's Team Directly"
+        subtitle="No call centers, no runaround — every inquiry goes straight to an advisor who knows the property you're asking about."
         image={commercialProperty}
       />
 
