@@ -13,7 +13,7 @@ import {
   Phone,
   Search,
   ShieldCheck,
-  Sparkles,
+  
   Trees,
   Users,
 } from "lucide-react";
