@@ -13,6 +13,20 @@ const field =
 
 const emptyForm = { name: "", phone: "", email: "", property: "", message: "" };
 
+function SocialButton({ Icon, label, href }: { Icon: typeof Facebook; label: string; href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      className="flex h-11 w-11 items-center justify-center rounded-xl border border-border text-foreground transition-colors hover:border-gold hover:text-gold"
+    >
+      <Icon className="h-5 w-5" />
+    </a>
+  );
+}
+
 export function ContactPage() {
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
