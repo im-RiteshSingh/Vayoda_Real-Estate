@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Linkedin, Youtube, MapPin, Phone, Mail } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube, X, MapPin, Phone, Mail } from "lucide-react";
 
 import logoAsset from "@/assets/vayoda-logo.png.asset.json";
 import { COMPANY } from "@/lib/company";
@@ -15,10 +15,11 @@ const quickLinks = [
 const categories = ["Residential Land", "Commercial Land", "Residential Plots"];
 
 const socials = [
-  { Icon: Facebook, label: "Facebook" },
-  { Icon: Instagram, label: "Instagram" },
-  { Icon: Linkedin, label: "LinkedIn" },
-  { Icon: Youtube, label: "YouTube" },
+  { Icon: Facebook, label: "Facebook", href: COMPANY.socials.facebook },
+  { Icon: Instagram, label: "Instagram", href: COMPANY.socials.instagram },
+  { Icon: X, label: "X", href: COMPANY.socials.x },
+  { Icon: Youtube, label: "YouTube", href: COMPANY.socials.youtube },
+  { Icon: Linkedin, label: "LinkedIn", href: COMPANY.socials.linkedin },
 ];
 
 export function Footer() {
@@ -38,11 +39,13 @@ export function Footer() {
               Vayoda Real Estate helps families and investors across Bihar discover verified land,
               plots and homes — with transparent pricing, legal clarity and guidance at every step.
             </p>
-            <div className="mt-6 flex gap-3">
-              {socials.map(({ Icon, label }) => (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {socials.map(({ Icon, label, href }) => (
                 <a
                   key={label}
-                  href="#"
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
                   aria-label={label}
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-foreground/20 text-ink-foreground/80 transition-colors hover:border-gold hover:text-gold"
                 >
