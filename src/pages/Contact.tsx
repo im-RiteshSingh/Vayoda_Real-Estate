@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Clock, ExternalLink, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send, Youtube, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -95,6 +95,19 @@ export function ContactPage() {
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
+            </div>
+
+            <div className="surface-card p-5">
+              <p className="text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                Follow us
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <SocialButton Icon={Facebook} label="Facebook" href={COMPANY.socials.facebook} />
+                <SocialButton Icon={Instagram} label="Instagram" href={COMPANY.socials.instagram} />
+                <SocialButton Icon={X} label="X" href={COMPANY.socials.x} />
+                <SocialButton Icon={Youtube} label="YouTube" href={COMPANY.socials.youtube} />
+                <SocialButton Icon={Linkedin} label="LinkedIn" href={COMPANY.socials.linkedin} />
+              </div>
             </div>
           </div>
 
