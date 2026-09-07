@@ -166,30 +166,36 @@ export function ContactPage() {
               </label>
               <label className="block">
                 <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
-                  Email Address
-                </span>
-                <input
-                  required
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className={field}
-                  placeholder="you@email.com"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
-                  Interested Property
+                  Property Interested In
                 </span>
                 <select
+                  required
                   value={form.property}
                   onChange={(e) => setForm({ ...form, property: e.target.value })}
                   className={field}
                 >
-                  <option value="">Select a property</option>
-                  {properties.map((p) => (
-                    <option key={p.id} value={p.title}>
-                      {p.title}
+                  <option value="">Select a category</option>
+                  {propertyOptions.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="mb-2 block text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                  Preferred Location
+                </span>
+                <select
+                  required
+                  value={form.location}
+                  onChange={(e) => setForm({ ...form, location: e.target.value })}
+                  className={field}
+                >
+                  <option value="">Select a location</option>
+                  {locationOptions.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
                     </option>
                   ))}
                 </select>
@@ -260,6 +266,16 @@ export function ContactPage() {
                 />
               </div>
             </div>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-border bg-muted/50 p-8 text-center">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Prefer to visit in person? Drop by the office during business hours ({COMPANY.hours})
+              — Adarsh's team is happy to walk you through available listings and paperwork on the
+              spot.
+            </p>
           </div>
         </div>
       </section>
