@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import logoAsset from "@/assets/vayoda-logo.png.asset.json";
+import logoAsset from "@/assets/vayoda-logo.png";
 import { COMPANY } from "@/lib/company";
 import { cn } from "@/lib/utils";
 
@@ -45,10 +45,10 @@ export function Navbar() {
       <nav className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-3" aria-label="Vayoda Real Estate — Home">
           <img
-            src={logoAsset.url}
+            src={logoAsset}
             alt="Vayoda Real Estate logo"
             className={cn(
-              "h-11 w-auto object-contain transition-all",
+              "h-24 w-auto object-contain transition-all",
               overHero ? "drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]" : "",
             )}
           />

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Youtube, X, MapPin, Phone, Mail } from "lucide-react";
 
-import logoAsset from "@/assets/vayoda-logo.png.asset.json";
+import logoAsset from "@/assets/vayoda-logo.png";
 import { COMPANY } from "@/lib/company";
 
 const quickLinks = [
@@ -30,7 +30,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-3">
               <img
-                src={logoAsset.url}
+                src={logoAsset}
                 alt="Vayoda Real Estate logo"
                 className="h-14 w-auto object-contain"
               />
@@ -114,7 +114,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-ink-foreground/10 pt-6 text-xs text-ink-foreground/60 sm:flex-row">
           <p>© 2026 Vayoda Real Estate. All Rights Reserved.</p>
-          <p>Patna, Bihar · RERA compliant listings</p>
+          <p>Patna, Bihar </p>
         </div>
       </div>
     </footer>
